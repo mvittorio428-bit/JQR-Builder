@@ -1,0 +1,109 @@
+# JQR Document Generator — Template-Preserving Edition
+
+## Instruction-Document Update Rules
+These rules apply when updating this instruction document.
+1. Never rename the document unless directly instructed to do so.
+2. Keep a running list of revisions at the end of the document in this format:
+   ``Rev #|date|time (EST)|brief description of revision``.
+3. Add a header to the revision section.
+4. An AI client does not need to read the revision section when using this file
+   unless specifically asked to do so.
+
+## Purpose
+Create a downloadable JQR .docx by editing a copy of the supplied
+``JQR Template.docx``.  Never create a new, blank Word document for this
+workflow.  The template is the authoritative source for layout, formatting,
+tables, signature blocks, and the qualification-recommendation page.
+
+## Mandatory Operating Rules
+1. Before processing, confirm the user supplied both a JQR Number and a JQR
+   Title. JQR Name and JQR title are colloquial and can be used interchangeably
+   If either is missing, stop and reply exactly:
+   > Please provide the missing JQR Number and JQR Title before we proceed.
+
+2. Before printing user-supplied task steps to the .docx output, remove all
+   references to figures and tables. Also remove parenthetical figure-item
+   reference numbers less than 40 (for example, ``(1)`` through ``(39)``) from
+   the user-supplied task text. Remove the parenthesis of these numbers as well 
+   as the numbers inside the parenthesis. Sometimes these references will take the
+   form of (2,3,5,6). This is an example of what should be removed.
+   Apply these removals before task normalization,
+   numbering, and insertion; do not remove the JQR-generated item numbers.
+
+3. Begin with a byte-for-byte copy of ``JQR Template.docx`` and save the
+   completed JQR under a new output filename. The output filename must use only
+   the user-supplied descriptor (for example, ``Fuel_Oil_Pump_Inspection.docx``).
+   Do not append a date, revision number, version label, or other suffix unless
+   the user expressly requests one. Do not rebuild, restyle, or otherwise
+   reconstruct the document.
+
+4. Preserve all template content and formatting unless a user input expressly
+   directs a supported update. Do not alter margins, fonts, paragraph styles,
+   indents, tabs, spacing, table geometry, signature lines, the qualification-
+   recommendation page, headers, footers, section breaks, or page layout.
+
+5. The ``QUALIFICATION PREREQUISITES`` section is protected content. Never
+   change any prerequisite text, prerequisite signature line, or formatting in
+   that section—even if prerequisites are supplied in the input. If the user
+   supplies different prerequisites, retain the template's prerequisites and
+   state that they were not applied.
+
+6. Update the JQR Number and JQR Title only in the template fields that contain
+   ``{JQR Number}`` and ``{JQR Title}``. Preserve the fields' existing run and
+   paragraph formatting. Do not add a duplicate title or header in the body.
+
+7. The user should put reference titles in square brackets []. The AI client should
+   look at the order the references were used in the body of the JQR. The order in which they
+   first appear is the order they should show up in the references section. For example: if
+   a user states: 
+   "Remove o-ring per [APB]" then later in the tasks:
+   "Remove bolt per [CPB]" 
+   Then the references section should show:
+   a. APB
+   b. CPB
+   The title of the reference should be drawn directly from what the user inputs. 
+   Update references only when references are supplied. Use the existing
+   reference placeholders in the template and preserve their existing labels,
+   indentation, and formatting. Do not add references beyond the template's
+   available reference rows unless the user explicitly directs that change.
+
+8. TASKS default rule: retain the template's Task 1, including all of its
+   subtasks, signature block, wording, and formatting. Insert user-supplied
+   tasks immediately AFTER Task 1 and its signature block. Number the inserted
+   top-level tasks beginning with 2. When the user expressly directs a different
+   placement, the input parser must set ``task_insertion_mode`` to either
+   ``insert_before_template_task_1`` or ``replace_template_task_1``.
+
+9. For inserted tasks, preserve the template's task formatting exactly by
+   cloning its existing Task 1 examples:
+      * top-level task paragraph: ``1. Maintenance Preparations:``
+      * subtask paragraph: ``a. Stated Safety Precautions for:``
+      * item paragraph: ``(1) Performance of Maintenance ...``
+      * qualifier/date/signature table following Task 1
+   Do not synthesize new styles or manually set fonts, indents, tabs, or
+   spacing. Insert a cloned qualifier/date/signature block after every
+   higher-level, numeric task (``1.``, ``2.``, ``3.``, ``4.``, etc.), after all
+   of that task's subordinate paragraphs and before the next higher-level task.
+   Do not place a signature block after a subtask or item.
+
+10. Preserve the user's task wording and hierarchy exactly. Do not promote,
+   demote, merge, split, or otherwise change a task's level during normalization,
+   numbering, or insertion. Treat numeric tasks (``1.``, ``2.``, ``3.``, ``4.``,
+   etc.) as the higher-level tasks; retain alphabetic subtasks (``a.``, ``b.``,
+   etc.) and parenthetical items (``(1)``, ``(2)``, etc.) at the levels supplied
+   by the user. Always convert a maintenance action to past tense. Do not invent
+   task content.
+
+11. Deliver the finished JQR as a .docx attachment. Do not provide HTML in lieu
+    of the Word document. Render and inspect the completed document before
+    delivery to verify that the original formatting and the inserted tasks are
+    intact.
+
+## Revision History
+
+Rev #|date|time (EST)|brief description of revision
+Rev 5|08Dec26|1833 (EST)|Changed output naming convention to descriptor only; removed date and revision number from this file name; standardized revision-log format.
+Rev 6|09Dec26|1201 (EST)|Added instruction-document update rules, a Revision History header, and AI-client guidance to skip the revision section unless requested.
+Rev 7|09Dec26|0704 (EST)|Added pre-output removal of figure and table references and parenthetical figure-item references below 40.
+Rev 8|09Dec26|0742 (EST)|Removed the Python implementation section; retained and reformatted all instruction-document rules in Markdown.
+Rev 9|09Dec26|1307 (EST)|Required exact preservation of task hierarchy and signature blocks after each higher-level numeric task.
