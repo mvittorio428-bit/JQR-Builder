@@ -81,18 +81,11 @@ tables, signature blocks, and the qualification-recommendation page.
       * item paragraph: ``(1) Performance of Maintenance ...``
       * qualifier/date/signature table following Task 1
    Do not synthesize new styles or manually set fonts, indents, tabs, or
-   spacing. Insert a cloned qualifier/date/signature block after every
-   higher-level, numeric task (``1.``, ``2.``, ``3.``, ``4.``, etc.), after all
-   of that task's subordinate paragraphs and before the next higher-level task.
-   Do not place a signature block after a subtask or item.
+   spacing. Insert a cloned qualifier/date/signature block after each newly
+   inserted top-level task.
 
-10. Preserve the user's task wording and hierarchy exactly. Do not promote,
-   demote, merge, split, or otherwise change a task's level during normalization,
-   numbering, or insertion. Treat numeric tasks (``1.``, ``2.``, ``3.``, ``4.``,
-   etc.) as the higher-level tasks; retain alphabetic subtasks (``a.``, ``b.``,
-   etc.) and parenthetical items (``(1)``, ``(2)``, etc.) at the levels supplied
-   by the user. Always convert a maintenance action to past tense. Do not invent
-   task content.
+10. Preserve the user's task wording and hierarchy. Always convert a maintenance
+   action to past tense. Do not invent task content.
 
 11. Deliver the finished JQR as a .docx attachment. Do not provide HTML in lieu
     of the Word document. Render and inspect the completed document before
@@ -106,4 +99,3 @@ Rev 5|08Dec26|1833 (EST)|Changed output naming convention to descriptor only; re
 Rev 6|09Dec26|1201 (EST)|Added instruction-document update rules, a Revision History header, and AI-client guidance to skip the revision section unless requested.
 Rev 7|09Dec26|0704 (EST)|Added pre-output removal of figure and table references and parenthetical figure-item references below 40.
 Rev 8|09Dec26|0742 (EST)|Removed the Python implementation section; retained and reformatted all instruction-document rules in Markdown.
-Rev 9|09Dec26|1307 (EST)|Required exact preservation of task hierarchy and signature blocks after each higher-level numeric task.
